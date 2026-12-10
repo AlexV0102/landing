@@ -1,0 +1,593 @@
+/* ==========================================================================
+   The checklist, printed. Olive ink on bone paper, two faces, square edges.
+   Mobile-first. Fonts are self-hosted (no requests to Google: GDPR).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Rokkitt";
+  src: url("../fonts/rokkitt-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata-roman.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../fonts/literata-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* colour: one ground, one paper, one ink, one warm field */
+  --bg: #ECEBE7;
+  --paper: #F6F6F3;
+  --surface: #E1DFD9;
+  --ink: #38450F;
+  --muted: #5D683A;
+  --peach: #F5D9C3;
+  --field: #38450F;
+  --field-ink: #ECEBE7;
+  --error: #9B1C14;
+
+  /* type: five steps */
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --step-display: clamp(1.5rem, 6.9vw, 3.5rem);
+
+  --display: "Rokkitt", "Rockwell", "Roboto Slab", Georgia, serif;
+  --text: "Literata", Georgia, "Times New Roman", serif;
+
+  --margin: 16px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body.has-banner { padding-bottom: 150px; }
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 3px; }
+::selection { background: var(--ink); color: var(--paper); }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.field :focus-visible, .prompts__copy :focus-visible { outline-color: var(--field-ink); }
+
+h1, h2, h3 { margin: 0; font-weight: 800; }
+p { margin: 0; }
+
+.display {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--ink); color: var(--paper);
+  padding: 10px 16px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* --------------------------------------------------------------------------
+   Shared pieces: the tick band, scalloped paper edges, buttons, the form
+   -------------------------------------------------------------------------- */
+
+/* Ten boxes, one per step of the checklist. The only ornament on the page. */
+.ticks {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ticks li {
+  flex: 0 1 28px;
+  min-width: 0;
+  height: 30px;
+  background: var(--ink);
+  display: grid; place-items: center;
+}
+.ticks svg { width: 22px; height: 22px; overflow: visible; }
+.ticks path { fill: none; stroke: var(--paper); stroke-width: 3.5; stroke-linecap: square; stroke-linejoin: miter; }
+
+/* Paper edges cut into scallops (SVG circles, no gradients) */
+.scallop-top, .scallop-bottom { position: relative; }
+.scallop-top::before, .scallop-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 12px;
+  background-repeat: repeat-x;
+  background-size: 24px 12px;
+  background-position: center;
+}
+.scallop-top::before {
+  top: -11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23F6F6F3'/%3E%3C/svg%3E");
+}
+.scallop-bottom::after {
+  bottom: -11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Ccircle cx='12' cy='0' r='12' fill='%23F6F6F3'/%3E%3C/svg%3E");
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 24px;
+  font: 600 var(--step-body)/1.2 var(--text);
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .18s var(--ease), background-color .18s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { background: #26300A; }
+.btn:active { transform: translateY(2px); }
+
+.btn--quiet { background: var(--surface); color: var(--ink); }
+.btn--quiet:hover { background: #D3D0C8; }
+
+.signup-form label {
+  display: block;
+  font-size: var(--step-small);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.signup-form__row { display: grid; gap: 8px; }
+.signup-form input[type="email"] {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  font: 400 var(--step-body)/1.3 var(--text);  /* >= 16px: no iOS zoom */
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  transition: background-color .15s var(--ease);
+}
+.signup-form input[type="email"]::placeholder { color: #6E7552; opacity: 1; }
+.signup-form input[type="email"]:focus { background: #fff; }
+.signup-form input[aria-invalid="true"] { border-color: var(--error); }
+.form-error { margin-top: 8px; font-size: var(--step-small); color: var(--error); font-weight: 600; }
+.form-note { margin-top: 12px; font-size: var(--step-small); line-height: 1.5; color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   Hero: the checklist card beside a shop window
+   -------------------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--margin);
+  padding: var(--margin);
+}
+
+.sheet {
+  background: var(--paper);
+  padding: 0 16px 24px;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: var(--step-display);
+  margin: 20px auto 0;
+  max-width: 13em;
+}
+.hero__promise {
+  margin-top: 10px;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.hero__sub {
+  margin: 12px auto 0;
+  max-width: 38ch;
+  font-size: var(--step-body);
+  line-height: 1.55;
+}
+.hero__form {
+  margin: 20px auto 0;
+  max-width: 460px;
+  text-align: left;
+}
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-small);
+}
+
+/* The shop windows, crossfading */
+.window {
+  position: relative;
+  margin: 0;
+  height: 56svh;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.window img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.window img.is-on { opacity: 1; }
+.window img.is-on.drift { animation: drift 8s linear both; }
+@keyframes drift { from { transform: scale(1.07); } to { transform: scale(1); } }
+
+.caption {
+  position: absolute;
+  left: 12px; bottom: 12px;
+  z-index: 2;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--step-small);
+  padding: 6px 12px;
+}
+
+/* --------------------------------------------------------------------------
+   What's inside: printed as a menu
+   -------------------------------------------------------------------------- */
+
+.field { background: var(--field); color: var(--field-ink); }
+
+.inside { padding: 64px var(--margin); }
+
+.menu {
+  max-width: 660px;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 36px 20px 40px;
+}
+.menu h2 { font-size: var(--step-head); text-align: center; }
+.menu__lead { text-align: center; margin: 12px auto 0; max-width: 34ch; }
+
+.menu__group { margin-top: 40px; }
+.menu__group h3 { font: 600 var(--step-lead)/1.3 var(--text); margin-bottom: 14px; }
+.menu__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.menu__row { display: flex; align-items: baseline; gap: 8px; }
+.menu__name { font-weight: 600; }
+.menu__leader {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 4px dotted var(--ink);
+  opacity: .45;
+  transform: translateY(-4px);
+}
+.menu__value { text-align: right; white-space: nowrap; }
+.menu__desc { margin-top: 2px; color: var(--muted); font-size: var(--step-small); max-width: 40ch; }
+
+/* --------------------------------------------------------------------------
+   The prompts: slips of paper over a shop
+   -------------------------------------------------------------------------- */
+
+.prompts {
+  position: relative;
+  overflow: hidden;
+  color: var(--field-ink);
+  background: var(--field);
+}
+.prompts__bg { position: absolute; inset: 0; margin: 0; }
+.prompts__bg img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity 1.2s ease;
+}
+.prompts__bg img.is-on { opacity: 1; }
+
+.prompts__copy {
+  position: relative;
+  z-index: 2;
+  margin: var(--margin);
+  padding: 28px 20px;
+  background: rgba(38, 48, 10, .9); /* flat scrim behind the text only */
+}
+.prompts__copy h2 { font-size: var(--step-head); }
+.prompts__copy p { margin-top: 14px; font-size: var(--step-lead); line-height: 1.4; max-width: 30ch; }
+
+.picker { margin: 24px 0 0; border: 0; padding: 0; min-width: 0; }
+.picker legend { font-size: var(--step-small); font-weight: 600; margin-bottom: 10px; padding: 0; }
+.picker__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  font: 600 var(--step-body)/1.2 var(--text);
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  cursor: pointer;
+  transition: transform .18s var(--ease), background-color .18s var(--ease);
+}
+.chip:hover { background: #fff; }
+.chip:active { transform: translateY(2px); }
+.chip[aria-pressed="true"] { background: var(--peach); }
+.picker__own { margin-top: 14px; display: grid; gap: 6px; }
+.picker__own label { font-size: var(--step-small); }
+.picker__own input {
+  min-height: 48px; width: 100%; max-width: 360px;
+  padding: 10px 14px;
+  font: 400 var(--step-body)/1.3 var(--text);
+  color: var(--ink); background: var(--paper);
+  border: 2px solid var(--paper); border-radius: 0;
+}
+
+.slips {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 16px;
+  margin: 8px 0 0;
+  padding: 0 var(--margin) 48px;
+  list-style: none;
+}
+.slip {
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 22px 20px 56px;
+  font-size: var(--step-body);
+  line-height: 1.55;
+}
+.slip { padding-bottom: 28px; }
+.slip:nth-child(2) { transform: rotate(-1.2deg); }
+.slip:nth-child(3) { transform: rotate(1deg); }
+.slip h3 { font: 800 var(--step-lead)/1 var(--display); text-transform: uppercase; }
+.slip__when { margin-top: 4px; color: var(--muted); font-size: var(--step-small); }
+.slip__rule { margin: 12px 0; letter-spacing: .2em; color: var(--muted); overflow: hidden; white-space: nowrap; }
+.slip__text p + p { margin-top: 8px; }
+.slip__text mark { background: var(--peach); color: inherit; padding: 0 2px; }
+.slip__copy { margin-top: 18px; min-height: 44px; padding: 8px 16px; font-size: var(--step-small); }
+
+/* --------------------------------------------------------------------------
+   The letter
+   -------------------------------------------------------------------------- */
+
+.letter-wrap { padding: 72px var(--margin) 84px; }
+.letter {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: 32px 24px 36px;
+}
+.letter__head { display: flex; align-items: center; gap: 14px; }
+.letter__portrait { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--surface); flex: none; }
+.letter h2 { font: 600 var(--step-lead)/1.3 var(--text); }
+.letter p { margin-top: 18px; }
+.letter .letter__sign { margin-top: 26px; font-style: italic; font-size: var(--step-lead); line-height: 1.2; }
+.letter .letter__role { margin-top: 4px; color: var(--muted); font-size: var(--step-small); }
+
+/* --------------------------------------------------------------------------
+   Reply card + back of the card (footer), on one olive field
+   -------------------------------------------------------------------------- */
+
+.reply {
+  overflow: hidden;
+  padding: 64px var(--margin) 0;
+  display: grid;
+  gap: 32px;
+}
+.reply__aside h2 { font-size: var(--step-head); }
+.reply__aside p { margin-top: 16px; font-size: var(--step-lead); line-height: 1.4; max-width: 26ch; }
+.card {
+  width: 94%;
+  margin: 0 auto -48px;
+  background: var(--peach);
+  color: var(--ink);
+  padding: 28px 20px 92px;
+  transform: rotate(-1deg);
+}
+.card h3 { font-size: min(var(--step-head), 3rem); text-align: center; }
+.card__lines { text-align: center; margin: 8px 0 20px; }
+.card .btn { width: 100%; }
+.card .form-note { color: #4A5428; }
+
+.backside-wrap { padding: 72px var(--margin) var(--margin); }
+.backside {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 32px 20px 20px;
+  display: grid;
+  gap: 32px;
+}
+.backside__msg h2 { font-size: var(--step-head); }
+.backside__msg p { margin-top: 12px; }
+.backside__addr { position: relative; padding-right: 84px; }
+.backside__addr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.linklike {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+}
+.linklike:hover { text-decoration-thickness: 3px; }
+.stamp {
+  position: absolute; top: 0; right: 0;
+  width: 70px;
+  margin: 0;
+  padding: 5px;
+  background: var(--surface);
+  transform: rotate(3deg);
+}
+.stamp img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.imprint {
+  grid-column: 1 / -1;
+  font-size: var(--step-small);
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 75ch;
+}
+
+/* --------------------------------------------------------------------------
+   Cookie banner (it floats, so it may carry a shadow)
+   -------------------------------------------------------------------------- */
+
+.cookie {
+  position: fixed;
+  left: 12px; right: 12px; bottom: 12px;
+  z-index: 50;
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(38, 48, 10, .25); /* taste-skill-ignore: floating overlay */
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+  font-size: var(--step-small);
+  line-height: 1.45;
+}
+.cookie__actions { display: flex; gap: 8px; }
+.cookie__actions .btn { flex: 1; min-height: 46px; padding: 8px 16px; }
+
+/* --------------------------------------------------------------------------
+   Thanks + privacy
+   -------------------------------------------------------------------------- */
+
+.simple { min-height: 100svh; padding: var(--margin); display: grid; align-content: start; gap: var(--margin); }
+.simple .sheet { max-width: 760px; width: 100%; margin: 0 auto; padding: 0 20px 36px; }
+.simple h1 { font-size: var(--step-head); margin-top: 28px; }
+.simple .big { margin-top: 16px; font-size: var(--step-lead); line-height: 1.4; }
+.simple .back { display: inline-block; margin-top: 28px; }
+.simple__foot { max-width: 760px; width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--step-small); padding: 8px 0 24px; }
+
+.doc { text-align: left; }
+.doc h2 { font: 600 var(--step-lead)/1.3 var(--text); margin-top: 36px; }
+.doc p, .doc ul { margin-top: 12px; }
+.doc ul { padding-left: 1.2em; }
+.doc li + li { margin-top: 6px; }
+.doc .muted { color: var(--muted); font-size: var(--step-small); margin-top: 8px; }
+
+/* --------------------------------------------------------------------------
+   Entrances (only when JS runs and motion is allowed: html.motion)
+   -------------------------------------------------------------------------- */
+
+.motion [data-reveal] > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.motion [data-reveal].is-in > * { opacity: 1; transform: none; }
+.motion [data-reveal].is-in > *:nth-child(2) { transition-delay: .08s; }
+.motion [data-reveal].is-in > *:nth-child(3) { transition-delay: .16s; }
+.motion [data-reveal].is-in > *:nth-child(4) { transition-delay: .24s; }
+.motion [data-reveal].is-in > *:nth-child(n+5) { transition-delay: .32s; }
+/* the tilted slips keep their tilt */
+.motion .slips.is-in > .slip:nth-child(2) { transform: rotate(-1.2deg); }
+.motion .slips.is-in > .slip:nth-child(3) { transform: rotate(1deg); }
+
+.motion .ticks svg { opacity: 0; transform: scale(.4); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.motion .ticks.is-ticked svg { opacity: 1; transform: none; }
+.motion .ticks.is-ticked li:nth-child(1) svg { transition-delay: .15s; }
+.motion .ticks.is-ticked li:nth-child(2) svg { transition-delay: .25s; }
+.motion .ticks.is-ticked li:nth-child(3) svg { transition-delay: .35s; }
+.motion .ticks.is-ticked li:nth-child(4) svg { transition-delay: .45s; }
+.motion .ticks.is-ticked li:nth-child(5) svg { transition-delay: .55s; }
+.motion .ticks.is-ticked li:nth-child(6) svg { transition-delay: .65s; }
+.motion .ticks.is-ticked li:nth-child(7) svg { transition-delay: .75s; }
+.motion .ticks.is-ticked li:nth-child(8) svg { transition-delay: .85s; }
+.motion .ticks.is-ticked li:nth-child(9) svg { transition-delay: .95s; }
+.motion .ticks.is-ticked li:nth-child(10) svg { transition-delay: 1.05s; }
+
+/* --------------------------------------------------------------------------
+   Wider screens
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 560px) {
+  .signup-form__row { grid-template-columns: 1fr auto; }
+  .cookie { grid-template-columns: 1fr auto; align-items: center; }
+  .cookie { left: auto; max-width: 400px; grid-template-columns: 1fr; }
+  .cookie__actions .btn { flex: none; }
+}
+
+@media (min-width: 900px) {
+  :root { --margin: 16px; }
+
+  .hero { grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .hero .sheet { padding: 0 32px 36px; display: flex; flex-direction: column; }
+  .ticks { gap: 8px; }
+  .ticks li { flex-basis: 44px; height: 56px; }
+  .ticks svg { width: 28px; height: 28px; }
+  .hero__body { margin: auto 0; padding: 48px 0 24px; }
+  .hero__title { margin-top: 0; max-width: none; font-size: min(3.4vw, 3.5rem); }
+  .hero__promise { margin-top: 14px; }
+  .hero__sub { margin-top: 16px; font-size: var(--step-body); }
+  .hero__form { margin-top: 28px; }
+  .window { height: auto; min-height: 0; position: sticky; top: var(--margin); max-height: calc(100svh - 2 * var(--margin)); }
+  .caption { left: 16px; bottom: 16px; }
+
+  .inside { padding: 140px var(--margin); }
+  .menu { padding: 64px 64px 72px; }
+
+  .prompts { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
+  .prompts__copy { margin: 120px 0 0 max(var(--margin), calc((100% - 1100px) / 2)); width: min(620px, 52%); padding: 40px 44px; }
+  .slips { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin: 64px 0 -40px; padding-bottom: 0; }
+  .slip { flex: 0 1 380px; padding: 28px 28px 84px; transform-origin: bottom center; }
+  .slip:nth-child(1) { min-height: 470px; }
+  .slip:nth-child(2) { min-height: 420px; }
+  .slip:nth-child(3) { min-height: 450px; }
+
+  .letter-wrap { padding: 160px var(--margin); }
+  .letter { padding: 60px 64px 64px; }
+
+  .reply {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 48px;
+    padding: 140px max(var(--margin), calc((100% - 1100px) / 2)) 0;
+  }
+  .reply__aside { padding: 0 0 60px 48px; }
+  .card { width: 100%; max-width: 640px; justify-self: end; padding: 48px 48px 120px; transform: rotate(-2deg); margin-bottom: -60px; }
+
+  .backside-wrap { padding: 120px var(--margin) var(--margin); }
+  .backside { grid-template-columns: 1fr 1fr; padding: 56px 56px 28px; gap: 48px; min-height: 420px; }
+  .backside__addr { padding-right: 120px; }
+  .stamp { width: 96px; padding: 6px; }
+
+  .simple .sheet { padding: 0 64px 56px; margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.simple .doc { padding-top: 24px; }
+@media (min-width: 900px) { .simple .doc { padding-top: 48px; } }
+
+/* Gumroad buttons (replace the email form) */
+.cta-buttons { display: grid; gap: 8px; }
+.cta-buttons .btn { width: 100%; }

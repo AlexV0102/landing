@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build your first website with Claude: free 10-step checklist</title>
+  <meta name="description" content="A free 10-step checklist: from an empty page to a live site you can show customers, using an AI assistant you talk to in plain English.">
+  <meta name="theme-color" content="#ECEBE7">
+
+  <!-- Social preview. Replace with the full public URL of your site + image (1200×630). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build your first website with Claude. No code, one evening.">
+  <meta property="og:description" content="A free 10-step checklist: from an empty page to a live site you can show customers.">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/img/og-image.jpg">
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/rokkitt-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#signup-top">Skip to the checklist link</a>
+
+  <main>
+    <!-- ================= HERO: the checklist card beside a shop window ================= -->
+    <section class="hero" aria-labelledby="title">
+      <div class="sheet">
+        <ul class="ticks" aria-hidden="true" data-ticks>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li><li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></li>
+        </ul>
+
+        <div class="hero__body">
+          <h1 class="hero__title display" id="title">Build your first website with Claude.</h1>
+          <p class="hero__promise">No code, one evening.</p>
+          <p class="hero__sub">A free 10-step checklist: from an empty page to a live site you can show customers, using an AI assistant you talk to in plain English.</p>
+
+          <div class="hero__form hero__cta" id="signup-top" data-signup>
+            <!-- GUMROAD LINKS ============================================
+                 Replace GUMROAD_CHECKLIST_URL and GUMROAD_GUIDE_URL with your
+                 product links (e.g. https://yourname.gumroad.com/l/checklist).
+                 UTM parameters from the ad are added to these links by js/main.js.
+                 ========================================================= -->
+            <div class="cta-buttons">
+              <a class="btn" href="GUMROAD_CHECKLIST_URL" data-gumroad="checklist">Get the free checklist</a>
+              <a class="btn btn--quiet" href="GUMROAD_GUIDE_URL" data-gumroad="guide">The full guide, from €19</a>
+            </div>
+            <p class="form-note">The checklist is free: type 0 in the price box on Gumroad and the PDF comes to your email.</p>
+          </div>
+        </div>
+
+        <ul class="hero__links">
+          <li><a href="#inside">What’s inside</a></li>
+          <li><a href="#prompts">The prompts</a></li>
+          <li><a href="#about">About Oleksandr</a></li>
+        </ul>
+      </div>
+
+      <figure class="window" data-window>
+        <img class="is-on" src="img/shop-bakery.webp" srcset="img/shop-bakery-700.webp 700w, img/shop-bakery.webp 1100w" sizes="(min-width: 900px) 50vw, 100vw" width="1100" height="825" alt="Chocolate croissants in a bakery window in Porto" fetchpriority="high" data-caption="A bakery in Porto">
+        <img data-src="img/shop-florist.webp" data-srcset="img/shop-florist-700.webp 700w, img/shop-florist.webp 1100w" sizes="(min-width: 900px) 50vw, 100vw" width="1100" height="733" alt="A florist’s stall of cut flowers on a Paris pavement" data-caption="A florist in Paris">
+        <img data-src="img/shop-bikes.webp" data-srcset="img/shop-bikes-700.webp 700w, img/shop-bikes.webp 1100w" sizes="(min-width: 900px) 50vw, 100vw" width="1100" height="733" alt="Bicycles hung on the wall of a small repair workshop" data-caption="A bike workshop">
+        <img data-src="img/shop-books.webp" data-srcset="img/shop-books-700.webp 700w, img/shop-books.webp 1100w" sizes="(min-width: 900px) 50vw, 100vw" width="1100" height="825" alt="Shelves of second-hand books in a shop in Hay-on-Wye" data-caption="A bookshop in Hay-on-Wye">
+        <figcaption class="caption" data-window-caption>A bakery in Porto</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= WHAT'S INSIDE: printed as a menu ================= -->
+    <section class="inside field" id="inside" aria-labelledby="inside-title">
+      <div class="menu scallop-top scallop-bottom" data-reveal>
+        <h2 class="display" id="inside-title">What’s inside</h2>
+        <p class="menu__lead">One short PDF. Keep it open next to Claude and work down the page.</p>
+
+        <div class="menu__group">
+          <h3>The steps</h3>
+          <ul class="menu__items">
+            <li>
+              <div class="menu__row"><span class="menu__name">10 short steps</span><span class="menu__leader"></span><span class="menu__value">one evening</span></div>
+              <p class="menu__desc">In order, from idea to a live site.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu__group">
+          <h3>3 ready prompts you can copy</h3>
+          <ul class="menu__items">
+            <li>
+              <div class="menu__row"><span class="menu__name">Brief</span><span class="menu__leader"></span><span class="menu__value">before you start</span></div>
+              <p class="menu__desc">Describe your site.</p>
+            </li>
+            <li>
+              <div class="menu__row"><span class="menu__name">Explain</span><span class="menu__leader"></span><span class="menu__value">as you go</span></div>
+              <p class="menu__desc">Understand what Claude made.</p>
+            </li>
+            <li>
+              <div class="menu__row"><span class="menu__name">Check</span><span class="menu__leader"></span><span class="menu__value">at the end</span></div>
+              <p class="menu__desc">Catch mistakes before you publish.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu__group">
+          <h3>Going live</h3>
+          <ul class="menu__items">
+            <li>
+              <div class="menu__row"><span class="menu__name">Putting the site online</span><span class="menu__leader"></span><span class="menu__value">free</span></div>
+              <p class="menu__desc">How to put the site online for free.</p>
+            </li>
+            <li>
+              <div class="menu__row"><span class="menu__name">Beginner mistakes</span><span class="menu__leader"></span><span class="menu__value">and fixes</span></div>
+              <p class="menu__desc">Common beginner mistakes and how to avoid them.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE PROMPTS: slips over a shop, with the live brief ================= -->
+    <section class="prompts" id="prompts" aria-labelledby="prompts-title">
+      <figure class="prompts__bg" aria-hidden="true" data-prompts-bg>
+        <img src="img/shop-bakery.webp" srcset="img/shop-bakery-700.webp 700w, img/shop-bakery.webp 1100w" sizes="100vw" width="1100" height="825" alt="" loading="lazy" data-biz="bakery">
+        <img class="is-on" src="img/shop-florist.webp" srcset="img/shop-florist-700.webp 700w, img/shop-florist.webp 1100w" sizes="100vw" width="1100" height="733" alt="" loading="lazy" data-biz="florist">
+        <img src="img/shop-bikes.webp" srcset="img/shop-bikes-700.webp 700w, img/shop-bikes.webp 1100w" sizes="100vw" width="1100" height="733" alt="" loading="lazy" data-biz="bikes">
+        <img src="img/shop-books.webp" srcset="img/shop-books-700.webp 700w, img/shop-books.webp 1100w" sizes="100vw" width="1100" height="825" alt="" loading="lazy" data-biz="books">
+      </figure>
+
+      <div class="prompts__copy" data-reveal>
+        <h2 class="display" id="prompts-title">Talk to it like a person</h2>
+        <p>Three prompts do most of the work. Pick a business and watch the first one fill in.</p>
+
+        <fieldset class="picker">
+          <legend>Your business</legend>
+          <div class="picker__options">
+            <button type="button" class="chip" data-biz="bakery" aria-pressed="false">Bakery</button>
+            <button type="button" class="chip" data-biz="florist" aria-pressed="true">Florist</button>
+            <button type="button" class="chip" data-biz="bikes" aria-pressed="false">Bike repair</button>
+            <button type="button" class="chip" data-biz="books" aria-pressed="false">Bookshop</button>
+          </div>
+          <div class="picker__own">
+            <label for="own-biz">Or type yours</label>
+            <input id="own-biz" type="text" maxlength="60" placeholder="a yoga studio in Ghent" autocomplete="off">
+          </div>
+        </fieldset>
+      </div>
+
+      <ol class="slips" data-reveal aria-label="The three prompts">
+        <li class="slip" aria-live="polite">
+          <h3>Brief</h3>
+          <p class="slip__when">Before you start</p>
+          <p class="slip__rule" aria-hidden="true">- - - - - - - - - - - - - - - - - - - - - - - -</p>
+          <div class="slip__text" data-slip-text>
+            <p>I run <mark data-biz-name>a flower shop</mark>. I want a simple one-page website I can show customers.</p>
+            <p>Visitors should be able to <mark data-biz-goal>order a bouquet for the weekend, see prices and opening hours</mark>.</p>
+            <p>Keep the words warm and short. I can’t code, so explain each step and ask me questions before you start.</p>
+          </div>
+          <button type="button" class="btn slip__copy" data-copy>Copy this prompt</button>
+        </li>
+        <li class="slip">
+          <h3>Explain</h3>
+          <p class="slip__when">After Claude makes something</p>
+          <p class="slip__rule" aria-hidden="true">- - - - - - - - - - - - - - - - - - - - - - - -</p>
+          <div class="slip__text" data-slip-text>
+            <p>Explain what you just made in plain words, as if I’ve never seen code.</p>
+            <p>What does each part of the page do? Which part do I change to update my opening hours?</p>
+          </div>
+          <button type="button" class="btn slip__copy" data-copy>Copy this prompt</button>
+        </li>
+        <li class="slip">
+          <h3>Check</h3>
+          <p class="slip__when">Before you publish</p>
+          <p class="slip__rule" aria-hidden="true">- - - - - - - - - - - - - - - - - - - - - - - -</p>
+          <div class="slip__text" data-slip-text>
+            <p>Before I publish, check the page for me: spelling, links that don’t work, how it looks on a phone, and whether my contact details are right.</p>
+            <p>List the problems, most important first.</p>
+          </div>
+          <button type="button" class="btn slip__copy" data-copy>Copy this prompt</button>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= THE LETTER ================= -->
+    <section class="letter-wrap" id="about" aria-labelledby="about-title">
+      <article class="letter scallop-bottom" data-reveal>
+        <div class="letter__head">
+          <!-- Optional portrait: add img/oleksandr.jpg (square, 96×96 or larger), then uncomment:
+          <img class="letter__portrait" src="img/oleksandr.jpg" width="48" height="48" alt="Oleksandr" loading="lazy"> -->
+          <h2 id="about-title">Hi, I’m Oleksandr.</h2>
+        </div>
+        <p>I’m a software engineer, and I explain AI tools in plain words. No hype, just steps that work.</p>
+        <p>The checklist is short on purpose. Work through it in one evening, ask Claude whenever you’re stuck, and you’ll end up with a site you can send to customers.</p>
+        <p class="letter__sign">— Oleksandr</p>
+        <p class="letter__role">Software engineer</p>
+      </article>
+    </section>
+
+    <!-- ================= REPLY CARD ================= -->
+    <section class="reply field" aria-labelledby="cta-title">
+      <div class="reply__aside" data-reveal>
+        <h2 class="display" id="cta-title">Get the checklist</h2>
+        <p>Free PDF, sent to your email through Gumroad. Want the whole path? The full guide takes you all the way to your own domain.</p>
+      </div>
+
+      <div class="card" id="signup-bottom" data-signup>
+        <h3 class="display">Your free copy</h3>
+        <p class="card__lines">10 steps, 3 prompts, one evening.</p>
+        <!-- GUMROAD LINKS (bottom): same two URLs as at the top -->
+        <div class="cta-buttons">
+          <a class="btn" href="GUMROAD_CHECKLIST_URL" data-gumroad="checklist">Get the free checklist</a>
+          <a class="btn btn--quiet" href="GUMROAD_GUIDE_URL" data-gumroad="guide">The full guide, from €19</a>
+        </div>
+        <p class="form-note">Free checklist: type 0 at checkout. The guide is €19, or €39 with a personal video review of your finished site.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER: the back of the card ================= -->
+  <footer class="backside-wrap field">
+    <div class="backside scallop-top">
+      <div class="backside__msg">
+        <h2 class="display">Questions?</h2>
+        <p>Questions about the checklist or the guide? Write to <a href="mailto:oleksandr.builds@gmail.com">oleksandr.builds@gmail.com</a>.</p>
+      </div>
+      <div class="backside__addr">
+        <figure class="stamp" aria-hidden="true"><img src="img/stamp.webp" width="180" height="240" alt="" loading="lazy"></figure>
+        <ul>
+          <li><a href="https://docs.google.com/document/d/1vHu6YMHCrOGkpVMRmM8ZLJvKslwP7IC2qx093cXTyAc/preview" target="_blank" rel="noopener">Privacy, terms &amp; refunds</a></li>
+          <li><a href="https://docs.google.com/document/d/1vHu6YMHCrOGkpVMRmM8ZLJvKslwP7IC2qx093cXTyAc/preview" target="_blank" rel="noopener">Imprint (contacts)</a></li>
+          <li><button type="button" class="linklike" data-cookie-settings>Cookie settings</button></li>
+          <li><a href="mailto:oleksandr.builds@gmail.com">Email Oleksandr</a></li>
+        </ul>
+      </div>
+      <p class="imprint">© 2026 Oleksandr. Photographs:
+        <a href="https://commons.wikimedia.org/wiki/File:Window_shopping_at_a_bakery_in_Porto_(54042395966).jpg">bakery in Porto</a> by Frank Kovalchek (CC BY 2.0);
+        <a href="https://commons.wikimedia.org/w/index.php?curid=121724492">florist in Paris</a> by Adrian Scottow (CC BY-SA 2.0);
+        <a href="https://commons.wikimedia.org/wiki/File:Bike_workshop_-_bicycle_repair_shop.jpg">bike workshop</a> by Alextredz (CC BY-SA 4.0);
+        <a href="https://commons.wikimedia.org/wiki/File:Richard_Booth%27s_Bookshop_04.jpg">bookshop in Hay-on-Wye</a> by Immanuel Giel (CC BY-SA 4.0), all via Wikimedia Commons, resized.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/page.js" defer></script>
+</body>
+</html>
