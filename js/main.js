@@ -75,6 +75,8 @@ var PIXEL_ID = 'PIXEL_ID';
   /* Gumroad links: pass the ad's UTM parameters on, and count a checklist
      click as a Lead (only if the visitor accepted the cookie). */
 
+  var GUMROAD_PRICES = { guide: 20, video: 49 };
+
   Array.prototype.forEach.call(document.querySelectorAll('a[data-gumroad]'), function (a) {
     var href = a.getAttribute('href') || '';
     if (/^https?:/.test(href)) {
@@ -87,7 +89,7 @@ var PIXEL_ID = 'PIXEL_ID';
     a.addEventListener('click', function () {
       if (window.fbq) {
         if (a.getAttribute('data-gumroad') === 'checklist') window.fbq('track', 'Lead');
-        else window.fbq('track', 'InitiateCheckout', { value: 19, currency: 'EUR' });
+        else window.fbq('track', 'InitiateCheckout', { value: GUMROAD_PRICES[a.getAttribute('data-gumroad')] || 20, currency: 'EUR' });
       }
     });
   });
@@ -199,7 +201,7 @@ var PIXEL_ID = 'PIXEL_ID';
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Cookie consent');
     banner.innerHTML =
-      '<p>We use one cookie to measure our ads. <a href="https://docs.google.com/document/d/1vHu6YMHCrOGkpVMRmM8ZLJvKslwP7IC2qx093cXTyAc/preview" target="_blank" rel="noopener">Details</a></p>' +
+      '<p>We use one cookie to measure our ads. <a href="https://docs.google.com/document/d/1b2cAqv3U0PrllVGeZiZeMH0rC1PuuyqyT3fQ7U5oDgs/preview" target="_blank" rel="noopener">Details</a></p>' +
       '<div class="cookie__actions">' +
       '<button type="button" class="btn btn--quiet" data-consent="denied">Decline</button>' +
       '<button type="button" class="btn" data-consent="granted">Accept</button>' +
